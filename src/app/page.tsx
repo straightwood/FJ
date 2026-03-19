@@ -6,7 +6,7 @@ export default function Home() {
   const [displayText, setDisplayText] = useState("");
   const [showHome, setShowHome] = useState(false);
   const [hideIntro, setHideIntro] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   useEffect(() => {
     const text = "废笺";
@@ -50,131 +50,146 @@ export default function Home() {
 
       {/* 首页内容 */}
       {showHome && (
-        <div className="min-h-screen bg-white flex flex-col animate-fadeIn relative">
-          {/* 顶部栏 - 标题 + 菜单按钮 */}
-          <header className="relative flex items-center justify-center p-6">
-            <h1 className="text-3xl font-bold font-serif text-black">
-              废笺
-            </h1>
-            {/* <button
-              onClick={() => setIsMenuOpen(true)}
-              className="absolute right-6 p-2 rounded-lg hover:bg-gray-100 transition-colors"
-              aria-label="打开菜单"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="text-black"
-              >
-                <line x1="3" y1="6" x2="21" y2="6" />
-                <line x1="3" y1="12" x2="21" y2="12" />
-                <line x1="3" y1="18" x2="21" y2="18" />
-              </svg>
-            </button> */}
-          </header>
-
-          {/* 中间内容区 - 废笺标题和搜索栏 */}
-          <main className="flex flex-col items-center pt-16 pb-8">
-            <div className="relative w-full max-w-md px-4">
-              <input
-                type="text"
-                placeholder="搜索..."
-                className="w-full px-5 py-3 pl-12 border border-gray-200 rounded-full text-black placeholder-gray-400 focus:outline-none focus:border-gray-400 focus:ring-1 focus:ring-gray-400 transition-all"
-              />
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="absolute left-8 top-1/2 transform -translate-y-1/2 text-gray-400"
-              >
-                <circle cx="11" cy="11" r="8" />
-                <path d="m21 21-4.3-4.3" />
-              </svg>
+        <div className="min-h-screen bg-white flex animate-fadeIn relative">
+          {/* 左侧菜单栏 - 仅在电脑端显示 */}
+          <nav className="hidden md:flex flex-col fixed left-0 top-0 h-full w-48 bg-white border-r border-gray-200 z-30">
+            <div className="p-6 border-b border-gray-100">
+              <h2 className="text-3xl font-bold font-serif text-black">废笺</h2>
             </div>
-          </main>
-
-          {/* 下方留白区域 */}
-          <div className="flex-1 min-h-[400px]" />
-
-          {/* 遮罩层 */}
-          {isMenuOpen && (
-            <div
-              className="fixed inset-0 bg-black/30 backdrop-blur-sm z-40 transition-opacity"
-              onClick={() => setIsMenuOpen(false)}
-            />
-          )}
-
-          {/* 右侧菜单抽屉 */}
-          <aside
-            className={`fixed right-0 top-0 h-full w-64 bg-white shadow-xl z-50 transform transition-transform duration-300 ease-in-out ${
-              isMenuOpen ? "translate-x-0" : "translate-x-full"
-            }`}
-          >
-            {/* 菜单头部 */}
-            <div className="flex items-center justify-between p-6 border-b border-gray-100">
-              <h2 className="text-lg font-semibold text-black">菜单</h2>
-              <button
-                onClick={() => setIsMenuOpen(false)}
-                className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
-                aria-label="关闭菜单"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="text-black"
-                >
-                  <path d="M18 6 6 18" />
-                  <path d="m6 6 12 12" />
-                </svg>
+            <div className="flex-1 py-6">
+              <button className="w-full text-left px-6 py-3 text-base font-medium text-black hover:bg-gray-50 transition-colors">
+                我的
+              </button>
+              <button className="w-full text-left px-6 py-3 text-base font-medium text-black hover:bg-gray-50 transition-colors">
+                文库
+              </button>
+              <button className="w-full text-left px-6 py-3 text-base font-medium text-black hover:bg-gray-50 transition-colors">
+                推荐
               </button>
             </div>
+          </nav>
 
-            {/* 菜单项 */}
-            <nav className="p-4">
-              <ul className="space-y-2">
-                <li>
-                  <button className="w-full text-left px-4 py-3 rounded-lg text-black hover:bg-gray-100 transition-colors">
-                    首页
-                  </button>
-                </li>
-                <li>
-                  <button className="w-full text-left px-4 py-3 rounded-lg text-black hover:bg-gray-100 transition-colors">
-                    关于
-                  </button>
-                </li>
-                <li>
-                  <button className="w-full text-left px-4 py-3 rounded-lg text-black hover:bg-gray-100 transition-colors">
-                    设置
-                  </button>
-                </li>
-                <li>
-                  <button className="w-full text-left px-4 py-3 rounded-lg text-black hover:bg-gray-100 transition-colors">
-                    帮助
-                  </button>
-                </li>
-              </ul>
-            </nav>
-          </aside>
+          {/* 主内容区 */}
+          <main className="flex-1 flex flex-col items-center pt-12 px-4 w-full md:ml-48">
+            {/* 移动端：标题 + 搜索图标/搜索框 横向布局 */}
+            <div className="md:hidden w-full flex items-start justify-between px-2 mb-4 ">
+              {/* 左侧：废笺标题（展开时竖向排列） */}
+              {/* <h1 className={`font-bold font-serif text-black transition-all duration-300 ${
+                isSearchOpen
+                  ? "flex flex-col text-xl leading-tight tracking-widest"
+                  : "text-3xl"
+              }`}>
+                {isSearchOpen ? (
+                  <>
+                    <span>废</span>
+                    <span>笺</span>
+                  </>
+                ) : "废笺"}
+              </h1> */}
+              <h1 className="md:hidden text-3xl font-bold font-serif text-black mb-6">废笺</h1>
+
+              {/* 右侧：搜索区域 */}
+              <div className="flex items-center gap-2">
+                {/* 展开时显示搜索框 */}
+                {isSearchOpen && (
+                  <div className="relative">
+                    <input
+                      type="text"
+                      placeholder="搜索..."
+                      autoFocus
+                      className="w-full max-w-[500px] px-4 py-2 pl-9 border border-gray-300 rounded-full text-sm text-black placeholder-gray-400 focus:outline-none focus:border-gray-400 transition-all duration-300"
+                    />
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                    >
+                      <circle cx="11" cy="11" r="5" />
+                      <path d="m21 21-4.3-4.3" />
+                    </svg>
+                  </div>
+                )}
+
+                {/* 搜索图标按钮 / 关闭按钮 */}
+                <button
+                  onClick={() => setIsSearchOpen(!isSearchOpen)}
+                  className="p-2 rounded-full hover:bg-gray-100 transition-colors"
+                  aria-label={isSearchOpen ? "关闭搜索" : "打开搜索"}
+                >
+                  {isSearchOpen ? (
+                    /* 关闭图标 */
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-black">
+                      <path d="M18 6 6 18" />
+                      <path d="m6 6 12 12" />
+                    </svg>
+                  ) : (
+                    /* 搜索图标 */
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-black">
+                      <circle cx="11" cy="11" r="8" />
+                      <path d="m21 21-4.3-4.3" />
+                    </svg>
+                  )}
+                </button>
+              </div>
+            </div>
+
+            {/* 电脑端：右侧显示搜索 */}
+            <div className="hidden md:flex flex-col justify-end w-full pr-10 ">
+              {/* 右侧：搜索区域 */}
+              <div className="flex justify-end gap-2 ">
+                <div className="relative">
+                    <input
+                      type="text"
+                      placeholder="搜索..."
+                      autoFocus
+                      className="md:w-80 max-w-[500px] px-4 py-2 pl-9 border border-gray-300 rounded-full text-sm text-black placeholder-gray-400 focus:outline-none focus:border-gray-400 transition-all duration-300"
+                    />
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                    >
+                      <circle cx="11" cy="11" r="5" />
+                      <path d="m21 21-4.3-4.3" />
+                    </svg>
+                  </div>
+              </div>
+            </div>
+
+          </main>
+
+          {/* 底部固定菜单栏 - 仅在手机端显示 */}
+          <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-30">
+            <div className="flex justify-around items-center py-3">
+              <button className="flex-1 py-2 text-center text-base font-medium text-black hover:bg-gray-50 transition-colors rounded-lg mx-1">
+                推荐
+              </button>
+              <button className="flex-1 py-2 text-center text-base font-medium text-black hover:bg-gray-50 transition-colors rounded-lg mx-1">
+                文库
+              </button>
+              <button className="flex-1 py-2 text-center text-base font-medium text-black hover:bg-gray-50 transition-colors rounded-lg mx-1">
+                我的
+              </button>
+            </div>
+          </nav>
+
+          {/* 手机端占位符，防止内容被底部菜单遮挡 */}
+          <div className="h-16 md:hidden" />
+
         </div>
       )}
     </>
